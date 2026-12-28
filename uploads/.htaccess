@@ -1,0 +1,5 @@
+# photos only, nothing here may run
+<FilesMatch "(?<!\.jpg)$">
+    Require all denied
+</FilesMatch>
+RemoveHandler .php .phtml .phar

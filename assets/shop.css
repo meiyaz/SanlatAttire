@@ -1,0 +1,92 @@
+:root { --gut: clamp(1rem, 4vw, 3.5rem); }
+.skip { position: absolute; left: -99rem; }
+.skip:focus { left: var(--gut); top: .5rem; z-index: 2; background: var(--paper); padding: .5rem; }
+
+.top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem var(--gut); }
+.brand { display: flex; align-items: center; gap: .7rem; }
+.top-wa { font-weight: 500; }
+@media (max-width: 30rem) { .top-wa span { display: none; } .brand .word { width: 122px; } }
+
+.hero { padding: clamp(2rem, 6vw, 5rem) var(--gut) clamp(1.5rem, 3vw, 2.5rem); }
+.hero h1 { font-size: clamp(2.6rem, 9vw, 7.5rem); font-weight: 500; font-stretch: 88%; letter-spacing: -.03em; line-height: .95; }
+.hero p { margin-top: .9rem; font-size: clamp(1.05rem, 1.6vw, 1.35rem); }
+
+/* the measuring tape */
+.tape {
+    display: flex; justify-content: space-between; padding: 0 calc(var(--gut) - .06em);
+    background-color: var(--tape);
+    background-image:
+        repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 60px),
+        repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px 12px);
+    background-size: 100% var(--tick, 26px), 100% calc(var(--tick, 26px) / 2);
+    background-repeat: no-repeat;
+    font-size: clamp(2.6rem, 13.7vw, 13.6rem);
+}
+.tape a { flex: 0 0 auto; padding: .32em .06em .16em; font-weight: 800; line-height: .82; text-decoration: none; }
+@media (max-width: 44rem) { .tape { --tick: 14px; font-size: 13vw; } .tape a { padding-top: .62em; padding-bottom: .34em; } }
+.tape a:hover { background: linear-gradient(var(--ink), var(--ink)) 0 100% / 100% .06em no-repeat; }
+.tape a[aria-current] { background: var(--ink); color: var(--tape); }
+.tape a:focus-visible { outline-offset: -6px; box-shadow: none; }
+
+.shop { padding: clamp(2.5rem, 5vw, 4.5rem) var(--gut); scroll-margin-top: 0; }
+.shop-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .8rem 2rem; margin-bottom: 1.6rem; }
+.shop h2, .how h2 { font-size: clamp(1.5rem, 2.6vw, 2.2rem); letter-spacing: -.01em; }
+.kinds { display: flex; flex-wrap: wrap; gap: .3rem 1.3rem; }
+.kinds a { padding: .3rem 0; text-decoration: none; }
+.kinds a[aria-current] { font-weight: 700; box-shadow: 0 3px 0 var(--tape); }
+.kinds a:hover { text-decoration: underline; }
+
+.rail { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.6rem clamp(.8rem, 1.6vw, 1.5rem); }
+@media (max-width: 62rem) { .rail { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 44rem) { .rail { grid-template-columns: repeat(2, 1fr); gap: 1.8rem .8rem; } }
+.rail a { display: grid; grid-template-columns: 1fr auto; gap: .15rem .8rem; text-decoration: none; }
+.pic { grid-column: 1 / -1; aspect-ratio: 4 / 5; margin-bottom: .6rem; background: var(--cotton); overflow: hidden; }
+.pic img, .item-pic img { width: 100%; height: 100%; object-fit: cover; }
+.nm { font-weight: 600; line-height: 1.25; }
+.rail a:hover .nm { text-decoration: underline; }
+.pr { font-weight: 500; }
+.sz { grid-column: 1 / -1; display: flex; gap: .55rem; font-size: .88rem; }
+.sz b { font-weight: 600; }
+.sz s { color: #6d7577; }
+@media (max-width: 44rem) { .rail a { grid-template-columns: 1fr; } }
+
+.empty { max-width: 38rem; padding: clamp(1rem, 4vw, 3rem) 0; display: grid; gap: 1.1rem; justify-items: start; }
+main > .empty { padding: clamp(2rem, 6vw, 5rem) var(--gut); max-width: 46rem; }
+.empty h1 { font-size: clamp(2rem, 5vw, 3.4rem); letter-spacing: -.02em; }
+.msg { width: 100%; padding: 1rem 1.2rem; background: var(--cotton); font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.how { padding: 0 var(--gut) clamp(3rem, 6vw, 5rem); }
+.how ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem 3rem; margin-top: 1.4rem; padding-left: 1.2rem; }
+.how li { padding-left: .3rem; max-width: 26rem; }
+.how li::marker { font-weight: 700; }
+@media (max-width: 48rem) { .how ol { grid-template-columns: 1fr; } }
+
+.foot { display: grid; grid-template-columns: auto 1fr auto; gap: 2rem clamp(1.5rem, 4vw, 4rem); align-items: end; padding: clamp(2rem, 4vw, 3.5rem) var(--gut); background: var(--ink); color: var(--paper); }
+.foot img { filter: invert(1); }
+.foot-line { font-size: 1.2rem; font-weight: 500; max-width: 18rem; line-height: 1.3; margin-bottom: .4rem; }
+.foot ul { list-style: none; display: grid; gap: .35rem; }
+@media (max-width: 48rem) { .foot { grid-template-columns: 1fr; } .foot img { width: 64px; } }
+
+/* one product */
+.item { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); padding: .5rem var(--gut) clamp(3rem, 6vw, 5rem); align-items: start; }
+.item-pic { aspect-ratio: 4 / 5; max-height: 86vh; width: 100%; background: var(--cotton); overflow: hidden; }
+.item-main { display: grid; gap: 1rem; max-width: 34rem; }
+.item-main h1 { font-size: clamp(2rem, 4vw, 3.4rem); letter-spacing: -.02em; }
+.item-price { font-size: 1.4rem; font-weight: 500; }
+.ask { display: grid; gap: 1.3rem; margin-top: .5rem; }
+.pick { display: flex; flex-wrap: wrap; gap: .5rem; }
+.pick legend { padding: 0 0 .5rem; font-weight: 600; }
+.pick label { position: relative; }
+.pick input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.pick span { display: flex; align-items: center; gap: .55rem; min-width: 3.2rem; min-height: 3rem; justify-content: center; padding: .4rem .9rem; border: 2px solid var(--ink); font-weight: 600; }
+.pick-colour span { font-weight: 500; }
+.pick i { width: 1.15rem; height: 1.15rem; border-radius: 50%; border: 1px solid rgba(0, 0, 0, .35); }
+.pick input:checked + span { background: var(--tape); }
+.pick input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 2px; }
+.pick input:disabled { cursor: not-allowed; }
+.pick input:disabled + span { border-color: var(--seam); color: #6d7577; text-decoration: line-through; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.pair-qty { grid-template-columns: 6rem 1fr; }
+.ask .btn { width: 100%; font-size: 1.05rem; }
+@media (max-width: 52rem) { .item { grid-template-columns: 1fr; } .item-pic { aspect-ratio: 1; } }
+@media (max-width: 26rem) { .pair:not(.pair-qty) { grid-template-columns: 1fr; } }
