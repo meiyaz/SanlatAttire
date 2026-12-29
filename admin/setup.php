@@ -5,7 +5,7 @@ if (installed() && val('SELECT COUNT(*) FROM users')) {
     redirect('login.php');
 }
 $key = isset($CONFIG['setup_key']) ? (string) $CONFIG['setup_key'] : '';
-$needKey = PHP_SAPI !== 'cli-server';
+$needKey = !LOCAL;
 $error = $needKey && strlen($key) < 8 ? 'Add a setup_key of at least 8 letters to config.php first, then reload this page.' : '';
 $name = post('name', 80);
 $login = strtolower(post('username', 60));

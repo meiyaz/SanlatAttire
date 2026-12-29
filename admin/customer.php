@@ -41,7 +41,7 @@ admin_top($c['name'], 'customers', '<a class="btn" href="order_new.php?customer=
         <?php } ?>
     </ul>
     <p class="row"><a class="btn btn-line" href="<?= e(whatsapp($c['phone'], 'Hi ' . $c['name'] . ', ')) ?>" target="_blank" rel="noopener">WhatsApp</a>
-    <a class="btn btn-line" href="tel:<?= e($c['phone']) ?>">Call</a></p>
+    <a class="btn btn-line" href="<?= SAMPLE ? '#' : 'tel:' . e($c['phone']) ?>">Call</a></p>
 </section>
 <section>
     <h2>Details</h2>

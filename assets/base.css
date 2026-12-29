@@ -23,6 +23,7 @@ fieldset { border: 0; min-width: 0; }
 .sr, .trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .soft { color: var(--thread); font-size: .9rem; }
 .note { padding: .7rem 1rem; background: var(--cotton); border-left: 4px solid var(--ink); }
+.sample { padding: .55rem 1rem; background: var(--ink); color: var(--paper); text-align: center; font-size: .95rem; }
 .note-bad { border-color: var(--bad); color: var(--bad); }
 
 .btn { display: inline-block; padding: .85rem 1.4rem; border: 2px solid var(--ink); background: var(--ink); color: var(--paper); font-weight: 600; line-height: 1.2; text-decoration: none; cursor: pointer; }

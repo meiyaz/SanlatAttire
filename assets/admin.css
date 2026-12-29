@@ -8,6 +8,7 @@ h2 { font-size: 1.15rem; margin-bottom: .8rem; }
 .btn { padding: .65rem 1.1rem; }
 .btn-line { background: var(--paper); color: var(--ink); }
 main > .note { margin-bottom: 1.2rem; }
+main > .sample { margin-bottom: 1.4rem; text-align: left; }
 .pad { padding: 1.5rem 0; }
 
 /* menu */

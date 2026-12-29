@@ -3,9 +3,14 @@
 date_default_timezone_set('Asia/Kolkata');
 mb_internal_encoding('UTF-8');
 define('ROOT', dirname(__DIR__));
-define('LOCAL', PHP_SAPI === 'cli-server' || PHP_SAPI === 'cli');
+// The copy on Vercel is a sample with made-up items. The real shop runs on cPanel.
+define('SAMPLE', (bool) getenv('VERCEL'));
+define('LOCAL', !SAMPLE && (PHP_SAPI === 'cli-server' || PHP_SAPI === 'cli'));
 
 $CONFIG = is_file(ROOT . '/config.php') ? require ROOT . '/config.php' : [];
+if (SAMPLE) {
+    $CONFIG = ['sqlite' => sys_get_temp_dir() . '/sanlat-sample.sqlite'];
+}
 error_reporting(E_ALL);
 ini_set('display_errors', LOCAL ? '1' : '0');
 ini_set('log_errors', '1');
@@ -33,4 +38,7 @@ if (PHP_SAPI !== 'cli') {
     header('Referrer-Policy: same-origin');
     header("Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'");
     start_session();
+}
+if (SAMPLE) {
+    require __DIR__ . '/sample.php';
 }

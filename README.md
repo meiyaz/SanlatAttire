@@ -27,6 +27,12 @@ Local data stays in `app/data`. Delete that folder to start fresh.
 
 Back up the MySQL database and the `uploads` folder regularly.
 
+## The sample on Vercel
+
+https://sanlatattire.vercel.app shows the shop and CRM with made-up items. Nothing entered there is saved, and `/admin` opens without a login. It needs no settings.
+
+Don't use it as the real shop. Vercel keeps no files or database of its own, so orders and photos would be lost. The real shop belongs on cPanel, as above.
+
 ## How stock works
 
 - Saving an order takes the pieces out of stock. Cancelling or returning it puts them back, unless you untick the box.
@@ -40,5 +46,6 @@ Back up the MySQL database and the `uploads` folder regularly.
 | `index.php`, `product.php`, `thanks.php` | The shop |
 | `admin/` | The CRM |
 | `app/` | Database, login, stock and order rules |
+| `api/index.php`, `vercel.json` | Only for the sample on Vercel |
 | `assets/` | Styles, scripts, logo, font (Archivo, SIL Open Font License) |
 | `uploads/` | Product photos |

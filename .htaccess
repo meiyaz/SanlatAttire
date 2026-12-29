@@ -10,7 +10,7 @@ Options -Indexes
 
 <IfModule mod_rewrite.c>
     RewriteEngine On
-    RewriteRule ^(app|tools|\.git)(/|$) - [F,L]
+    RewriteRule ^(app|api|tools|\.git)(/|$) - [F,L]
 </IfModule>
 
 <IfModule mod_expires.c>

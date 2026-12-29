@@ -24,7 +24,7 @@ admin_top($q['name'], 'enquiries', $q['order_id'] ? '<a class="btn" href="order.
     <?php if ($q['message']) { ?><p><?= nl2br(e($q['message'])) ?></p><?php } ?>
     <p class="soft">Asked on <?= day($q['created_at']) ?><?= isset(SOURCES[$q['source']]) ? ', from ' . SOURCES[$q['source']] : '' ?></p>
     <p class="row"><a class="btn btn-line" href="<?= e(whatsapp($q['phone'], $text)) ?>" target="_blank" rel="noopener">Reply on WhatsApp</a>
-    <a class="btn btn-line" href="tel:<?= e($q['phone']) ?>">Call <?= e(show_phone($q['phone'])) ?></a></p>
+    <a class="btn btn-line" href="<?= SAMPLE ? '#' : 'tel:' . e($q['phone']) ?>">Call <?= e(show_phone($q['phone'])) ?></a></p>
     <?php if ($c) { ?><p>Already a customer: <a href="customer.php?id=<?= (int) $c['id'] ?>"><?= e($c['name']) ?></a></p><?php } ?>
 </section>
 <section>

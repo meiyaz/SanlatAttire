@@ -1,10 +1,10 @@
 <?php
 // Fills an empty CRM with made-up products and orders, only for trying it out on your own PC.
 // Run: php tools/sample-data.php
-if (PHP_SAPI !== 'cli') {
+if (PHP_SAPI !== 'cli' && !defined('SAMPLE')) {
     exit;
 }
-require __DIR__ . '/../app/bootstrap.php';
+require_once __DIR__ . '/../app/bootstrap.php';
 install_tables();
 if (is_mysql()) {
     exit("This is your live database. Sample data is only for the local copy.\n");

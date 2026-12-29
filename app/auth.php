@@ -28,6 +28,9 @@ function check_csrf()
 function user()
 {
     static $u = false;
+    if (SAMPLE) {
+        return row('SELECT * FROM users ORDER BY id LIMIT 1');
+    }
     if ($u === false) {
         $u = empty($_SESSION['uid']) ? null : row('SELECT * FROM users WHERE id=? AND active=1', [$_SESSION['uid']]);
         // a changed password signs out every other device

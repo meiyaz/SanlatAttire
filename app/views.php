@@ -19,6 +19,7 @@ function shop_top($title, $about = '')
 </head>
 <body>
 <a class="skip" href="#main">Skip to the collection</a>
+<?php sample_note('Sample shop. These items are made up and can’t be ordered.') ?>
 <header class="top">
     <a class="brand" href="./" aria-label="<?= e(setting('shop_name')) ?>, home">
         <img src="assets/mark.png" alt="" width="40" height="40"><img class="word" src="assets/wordmark.png" alt="" width="148" height="22">
@@ -90,6 +91,7 @@ function admin_top($title, $active, $button = '')
     <?php } ?>
 </header>
 <main>
+<?php sample_note('Sample CRM. Every order and customer here is made up.') ?>
 <div class="head"><h1><?= e($title) ?></h1><?php if ($button) { ?><div class="head-btns"><?= $button ?></div><?php } ?></div>
 <?php
     if ($f = take_flash()) {
@@ -100,6 +102,14 @@ function admin_top($title, $active, $button = '')
 function admin_end()
 {
     echo "</main>\n<script src=\"../assets/admin.js\"></script>\n</body>\n</html>\n";
+}
+
+// Says on the Vercel copy that nothing is real, and that a form just sent was not saved.
+function sample_note($text)
+{
+    if (SAMPLE) {
+        echo '<p class="sample" role="status">' . (isset($_GET['notsaved']) ? '<strong>Not saved.</strong> ' : '') . e($text) . '</p>';
+    }
 }
 
 function tag($key, $list)

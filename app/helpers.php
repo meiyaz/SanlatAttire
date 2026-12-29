@@ -77,6 +77,9 @@ function show_phone($p)
 
 function whatsapp($phone, $text = '')
 {
+    if (SAMPLE && $phone !== setting('whatsapp')) {
+        return '#'; // made-up customers may share a real person's number
+    }
     $n = $phone !== '' && $phone[0] === '+' ? substr($phone, 1) : '91' . $phone;
     return 'https://wa.me/' . $n . ($text !== '' ? '?text=' . rawurlencode($text) : '');
 }
